@@ -1,0 +1,82 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+.maincontainer {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(180deg,rgb(200, 200, 200), rgb(231, 231, 231), rgb(200, 200, 200));
+    justify-content: center;
+    align-items: center;
+}
+
+.card-container {
+    height: auto;
+    width: 600px;
+    box-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 40px 40px 5px 40px;
+    margin-top: -80px;
+}
+
+/* REVISED: changed flex-direction from column to row
+   so label sits on the left and input sits on the right */
+.form-group {
+    margin-bottom: 20px;
+    margin-left: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+/* REVISED: fixed width on label so all input fields line up evenly */
+.form-group label {
+    font-weight: bold;
+    color: black;
+    width: 100px;
+    min-width: 140px;
+    text-align: right;
+    padding-left: 0;
+}
+
+/* REVISED: flex: 1 makes the input fill the remaining horizontal space */
+.form-group input {
+    flex: 1;
+}
+
+#bacon {
+    color: white;
+    margin-top: 10px;
+    background-color: rgb(25, 70, 168);
+}
+
+#bacon:hover {
+    color: white;
+    background-color: rgb(27, 83, 205);
+}
+
+#bacon:active {
+    color: white;
+    background-color: rgb(27, 83, 205);
+    border-color: transparent;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    border: 1px solid #555;
+    outline: none;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus {
+    border: 1px solid #888;
+    box-shadow: 0 0 5px 2px rgba(79,79,79,0.3);
+}

@@ -1,0 +1,386 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: linear-gradient(155deg, rgb(240, 240, 240), rgb(230, 230, 230), rgb(240, 240, 240));
+}
+
+.table-card-wrapper {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 20px;
+    width: fit-content;
+    height: auto;
+}
+
+.maincontainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100vh;
+    min-width: 1100px;
+    margin-left: 155px;
+    background: linear-gradient(155deg, rgb(240, 240, 240), rgb(230, 230, 230), rgb(240, 240, 240));
+    padding: 35px 30px;
+    gap: 20px;
+    padding-top: 87px;
+}
+
+@media (max-width: 768px) {
+    .maincontainer {
+        padding-top:90px;
+    }
+}
+
+.table-responsive {
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    width: 800px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: 1px solid rgb(169, 169, 169);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    height: 430px;
+}
+
+.table {
+    border: none;
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#toggleIcon {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+#toggleIcon:hover { transform: translateY(-2px); color: rgb(6, 79, 167);}
+
+#recordsbody {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    background-color: #fff;
+    border-bottom: 1px solid rgb(169, 169, 169);
+    flex: 1;
+}
+
+.table thead,
+.table tfoot,
+#studentInfo {
+    display: block;
+    width: 100%;
+    background-color: #fff;
+    overflow-y: scroll;
+}
+
+.table thead::-webkit-scrollbar,
+#studentInfo::-webkit-scrollbar {
+    width: 10px;
+    background: transparent;
+}
+.table thead::-webkit-scrollbar-thumb,
+#studentInfo::-webkit-scrollbar-thumb {
+    background: transparent;
+}
+
+.table thead, #studentInfo {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.table thead th {
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid rgb(169, 169, 169);
+    border-left: 0px;
+    border-top: 0px;
+}
+
+.table thead tr,
+#recordsbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+#studentInfo:not([style*="display: none"]) tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.table th,
+.table td {
+    border-right: 1px solid rgb(169, 169, 169);
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+
+#recordsbody::-webkit-scrollbar {
+    width: 10px;
+}
+
+#recordsbody::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-left: 1px solid rgb(169, 169, 169);
+}
+
+#recordsbody::-webkit-scrollbar-thumb {
+    background: #bbb; 
+    border-radius: 10px;
+    border: 2px solid #ffffff; 
+}
+
+#recordsbody::-webkit-scrollbar-thumb:hover {
+    background: #999; 
+}
+
+#recordsbody {
+    scrollbar-width: thin;
+    scrollbar-color: #bbb #ffffff;
+}
+
+/* ── Details Card ─────────────────────────────────────────── */
+.details-card {
+    background: #ffffff;
+    border-radius: 5px;
+    padding: 10px 12px;           /* reduced from 15px */
+    font-size: 0.85rem;           /* slightly smaller base */
+    width: 245px;
+    height: 430px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    border: 1px solid rgb(169, 169, 169);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;                     /* reduced from 12px */
+    color: #757575;
+    overflow: hidden;
+}
+
+.card-label {
+    font-size: 0.82rem;           /* slightly smaller */
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 3px;           /* reduced from 6px */
+    letter-spacing: 0;
+    text-align: center;
+}
+
+.card-progress-wrap {
+    background: #e0e0e0;
+    height: 20px;                 /* reduced from 22px */
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #444;
+}
+
+.card-progress-bar {
+    height: 100%;
+    background-color: rgb(15, 116, 238);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: bold;
+}
+
+.card-progress-bar.complete {
+    background-color: #28a745;
+}
+
+.card-divider {
+    border: none;
+    border-top: 1px solid #444;
+    margin: 0;
+}
+
+.card-completion-label {
+    font-size: 0.82rem;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+.card-hours-value {
+    font-size: 0.82rem;           /* reduced from 0.9rem */
+    font-weight: bold;
+    color: rgb(51, 51, 51);
+    margin: 7px;                    /* remove auto margins */
+}
+
+#beng {
+    margin-right: 6px;            /* reduced from 10px */
+}
+
+
+
+.card-hours-sub {
+    font-size: 0.82rem;
+    font-weight: bold;
+    color: #333;
+    margin: 7px;  
+}
+
+/* ── Card Footer (email + print) ──────────────────────────── */
+.card-footer.bg-transparent {
+    padding: 0;
+    margin-top: auto;             /* push to bottom of card */
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+label {
+    font-size: 0.75rem;           /* reduced from 0.8rem */
+    margin-bottom: 2px;
+    display: block;
+}
+
+input[type="text"], input[type="email"] {
+    background-color: #fff;  
+    color: #333; 
+    border: 1px solid #ccc; 
+    padding: 4px 10px;            /* reduced from 8px — slimmer height */
+    border-radius: 5px;
+    font-size: 0.82rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+    outline: none;
+    border: 1px solid #888; 
+    box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.1); 
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Email send button */
+#email {
+    color: white;
+    background-color: rgb(77, 154, 242);
+    border: 0.5px solid black;
+    padding: 4px 10px;            /* slimmer */
+    font-size: 0.78rem;
+    width: 100%;
+    border-radius: 4px;
+}
+
+/* Print DTR button */
+#printDtrBtn {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    width: 100%;
+    border-radius: 4px;
+    background-color: #2c3e50;
+    color: #fff;
+    border: none;
+}
+
+/* Divider inside card footer */
+.card-footer hr {
+    margin: 5px 0 4px;
+}
+
+.top-info { text-align: justify; }
+.main { font-weight: bold; }
+
+/* ── Fixed bottom buttons ─────────────────────────────────── */
+#bacon {
+    position: fixed;
+    bottom: 35px;
+    right: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px; 
+    height: 50px;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+    background-color: rgb(16, 102, 207);
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+    text-decoration: none;
+    cursor: pointer;
+    z-index: 1;
+    transition: all 0.2s ease;
+}
+
+#bacon:hover {
+    background-color: rgb(18, 110, 222);
+    transform: translateY(-2px);
+}
+
+#airpodmax {
+    position: fixed;
+    bottom: 35px;
+    right: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px; 
+    height: 50px;
+    background-color: #FFCC00; 
+    border-radius: 0 12px 12px 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgb(74, 74, 74);
+    text-decoration: none;
+    z-index: 1;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+#airpodmax::before {
+    content: "";
+    position: absolute;
+    top: -7px; 
+    left: 0;
+    width: 55px; 
+    height: 7px;
+    background-color: #FFA52F; 
+    border-radius: 8px 8px 0 0;
+}
+
+#airpodmax:hover {
+    transform: translateY(-1.2px);
+    background-color: #ffd322; 
+    box-shadow: 0 10px 15px rgba(0,0,0,0.15);
+}
+
+#editbutton, #deletebutton {
+    color: rgb(95, 95, 95);
+    border-color: transparent;
+    background-color: transparent;
+}
+
+#editbutton:hover { color: rgb(57, 83, 253); }
+#deletebutton:hover { color: rgb(239, 51, 51); }
+
+select.form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    border: 1px solid #555;
+    outline: none;
+    background-color: #fff;
+}

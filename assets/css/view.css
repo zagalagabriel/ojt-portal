@@ -1,0 +1,316 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: linear-gradient(155deg, rgb(240, 240, 240), rgb(230, 230, 230), rgb(240, 240, 240));
+}
+
+.maincontainer {
+    display: flex;  
+    flex-direction: column;
+    height: 100vh;  
+    min-width: 700px;
+    margin-left: 115px !important;
+    background: linear-gradient(155deg, rgb(240, 240, 240), rgb(230, 230, 230), rgb(240, 240, 240));
+    padding-top: 56px;
+}
+
+@media (max-width: 768px) {
+    .maincontainer {
+        padding-top: 56px;
+    }
+}
+
+.table-responsive {
+    margin: 35px auto !important;
+    border: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 430px;
+    max-width: 1000px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: 1px solid rgb(169, 169, 169);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.table {
+    border: none;
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+#toggleIcon {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+#toggleIcon:hover { transform: translateY(-2px); color: rgb(6, 79, 167);}
+
+/* FIX: Force scrollbar space on top sections but keep it invisible */
+.table thead,
+.table tfoot,
+#studentInfo {
+    display: block;
+    width: 100%;
+    background-color: #fff;
+    overflow-y: scroll;
+}
+
+/* Hide scrollbar for Chrome/Safari/Edge on top sections */
+.table thead::-webkit-scrollbar,
+#studentInfo::-webkit-scrollbar {
+    width: 10px;
+    background: transparent;
+}
+.table thead::-webkit-scrollbar-thumb,
+#studentInfo::-webkit-scrollbar-thumb {
+    background: transparent;
+}
+
+/* Hide scrollbar for Firefox on top sections */
+.table thead, #studentInfo {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.table thead th {
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid rgb(169, 169, 169);
+    border-left: 0px solid rgb(169, 169, 169);
+    border-top: 0px solid rgb(169, 169, 169);
+}
+
+/* FIX: All rows now use 100% width because the container handles the offset */
+.table thead tr,
+#studentInfo tr,
+#recordsbody tr {
+    display: table;
+    width: 100%; 
+    table-layout: fixed;
+}
+
+#recordsbody {
+    display: block;
+    width: 100%;
+    max-height: 370px;
+    overflow-y: scroll;
+    background-color: #fff;
+    border-bottom: 1px solid rgb(169, 169, 169);
+}
+
+.table th,
+.table td {
+    border-right: 1px solid rgb(169, 169, 169);
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+
+#recordsbody::-webkit-scrollbar {
+    width: 10px;
+}
+
+#recordsbody::-webkit-scrollbar-track {
+    background: #ffffff; 
+    border-left: 1px solid rgb(169, 169, 169);
+}
+
+#recordsbody::-webkit-scrollbar-thumb {
+    background: #bbb; 
+    border-radius: 10px;
+    border: 2px solid #ffffff; 
+}
+
+#recordsbody::-webkit-scrollbar-thumb:hover {
+    background: #999; 
+}
+
+/* Firefox for recordsbody */
+#recordsbody {
+    scrollbar-width: thin;
+    scrollbar-color: #bbb #ffffff;
+}
+
+input[type="text"], input[type="search"] {
+    background-color: #fff;  
+    color: #333; 
+    border: 1px solid #ccc; 
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus {
+    outline: none;
+    border: 1px solid rgb(169, 169, 169); 
+    box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.1); 
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.top-info { text-align: justify; }
+.main { font-weight: bold; }
+
+#bacon {
+    position: fixed;
+    bottom: 35px;
+    right: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px; 
+    height: 50px;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+    background-color: rgb(16, 102, 207);
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+    text-decoration: none;
+    cursor: pointer;
+    z-index: 1;
+    transition: all 0.2s ease;
+}
+
+#bacon:hover {
+    background-color: rgb(18, 110, 222);
+    transform: translateY(-2px);
+}
+
+#strips {
+    position: fixed;
+    bottom: 35px;
+    right: 405px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px; 
+    height: 50px;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+    background-color: rgb(13, 69, 180);
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+    text-decoration: none;
+    cursor: pointer;
+    z-index: 1;
+    transition: all 0.2s ease;
+}
+
+#strips:hover {
+    background-color: rgb(22, 85, 210);
+    transform: translateY(-1.2px);
+}
+
+#airpodmax {
+    position: fixed;
+    bottom: 35px;
+    right: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px; 
+    height: 50px;
+    background-color: #FFCC00; 
+    border-radius: 0 12px 12px 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgb(74, 74, 74);
+    text-decoration: none;
+    z-index: 1;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+#airpodmax::before {
+    content: "";
+    position: absolute;
+    top: -7px; 
+    left: 0;
+    width: 55px; 
+    height: 7px;
+    background-color: #FFA52F; 
+    border-radius: 8px 8px 0 0;
+}
+
+#airpodmax:hover {
+    transform: translateY(-1.2px);
+    background-color: #ffd322; 
+    box-shadow: 0 10px 15px rgba(0,0,0,0.15);
+}
+
+#editbutton, #deletebutton {
+    color: rgb(95, 95, 95);
+    border-color: transparent;
+    background-color: transparent;
+}
+
+#editbutton:hover { color: rgb(57, 83, 253); }
+#deletebutton:hover { color: rgb(239, 51, 51); }
+
+#user-view {
+    position: fixed;
+    bottom: 25px;
+    right: 245px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px; 
+    height: 50px;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+    background-color: rgb(255, 255, 255);
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+    text-decoration: none;
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.2s ease;
+}
+
+#user-view:hover {
+    background-color: rgb(27, 139, 72);
+    transform: translateY(-1.2px);
+}
+
+#user-edit {
+    position: fixed;
+    bottom: 30px;
+    right: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px; 
+    height: 50px;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+    background-color: rgb(19, 74, 184);
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+    text-decoration: none;
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.2s ease;
+}
+
+#user-edit:hover {
+    background-color: rgb(22, 90, 226);
+    transform: translateY(-1.2px);
+}

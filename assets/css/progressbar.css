@@ -1,0 +1,17 @@
+.progress-container {
+    width: 650px;
+}
+
+.progress {
+    height: 10px;
+    font-weight: bold;
+    border: 1.5px solid black;
+    height: 25px;
+}
+
+.completion {
+    margin-top: 10px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+}

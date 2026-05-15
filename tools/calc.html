@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casio FX-991ES PLUS Emulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --body-bg: #505050; /* Lightened gray for better visibility */
+            --casio-black: #0e0e0e; 
+            --screen-bg: #cbd7c9; 
+            --screen-text: #1a1a1d;
+            --btn-sci: #212126; 
+            --btn-sci-text: #b6b6b6;
+            --btn-num: #e0e0e0; 
+            --btn-num-text: #1a1a1d;
+            --btn-num-op-text: #4a4a4a;
+            --btn-accent: #bcc8a5; 
+            --label-shift: #dfba5c;
+            --label-alpha: #d67a9a;
+            --key-shadow: 0 3px 0 #000;
+        }
+
+        body {
+            background-color: var(--body-bg);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .casio-casing {
+            background-color: var(--casio-black);
+            width: 310px;
+            max-width: 92vw;
+            padding: 10px 12px 30px 12px;
+            border-radius: 8px 8px 30px 30px;
+            box-shadow: 0 8px 0 #000, 0 15px 40px rgba(0,0,0,0.6);
+            border: 1px solid #1a1a1d;
+        }
+
+
+
+        .top-bezel-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5px;
+            margin-bottom: 5px;
+        }
+
+        .casio-logo {
+            font-size: 14px;
+            font-weight: bold;
+            color: #dfdfdf;
+        }
+
+        .solar-panel {
+            width: 70px;
+            height: 20px;
+            background-color: #3d211f;
+            border-radius: 2px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .model-logo-row {
+            display: flex;
+            justify-content: space-between;
+            color: #ccc;
+            font-size: 10px;
+            margin-bottom: 8px;
+            padding: 0 5px;
+        }
+
+        .casio-display {
+            background-color: var(--screen-bg);
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 4px solid #1a1a1d;
+            box-shadow: inset 0 3px 5px rgba(0,0,0,0.5);
+            text-align: right;
+            height: 80px;
+            position: relative;
+        }
+
+        .status-indicators {
+            color: rgba(26,26,29, 0.5);
+            font-size: 10px;
+            text-transform: uppercase;
+            text-align: left;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 90%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #screen-input {
+            font-family: 'VT323', monospace;
+            font-size: 40px;
+            color: var(--screen-text);
+            border: none;
+            background: transparent;
+            width: 100%;
+            height: 100%;
+            text-align: right;
+            outline: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        .grid-casio {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        button {
+            height: 40px;
+            border-radius: 4px;
+            border: 1px solid #000;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.05s ease;
+            box-shadow: var(--key-shadow);
+            position: relative;
+            outline: none;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #000;
+        }
+
+        .btn-sci { background-color: var(--btn-sci); color: var(--btn-sci-text); font-size: 13px;}
+        .btn-num { background-color: var(--btn-num); color: var(--btn-num-text); font-size: 18px;}
+        .btn-op-bottom { background-color: var(--btn-num); color: var(--btn-num-op-text); font-size: 18px;}
+        .btn-del, .btn-ac { background-color: var(--btn-accent); color: #333; font-size: 14px;}
+        .btn-shift { background-color: var(--btn-sci); color: var(--label-shift); font-size: 11px;}
+        .btn-alpha { background-color: var(--btn-sci); color: var(--label-alpha); font-size: 11px;}
+        .btn-equal { background-color: var(--btn-num); color: var(--btn-num-op-text); grid-column: span 2; font-size: 20px;}
+    </style>
+</head>
+<body>
+
+<div class="casio-casing">
+    <div class="top-bezel-row">
+        <span class="casio-logo">CASIO</span>
+        <div class="solar-panel"></div>
+    </div>
+    <div class="model-logo-row">
+        <span>fx-991ES PLUS</span>
+        <span>2nd edition</span>
+    </div>
+    
+    <div class="casio-display">
+        <div class="status-indicators">D<span>Math ▲</span></div>
+        <input type="text" id="screen-input" readonly value="0">
+    </div>
+    
+    <div class="grid-casio">
+        <button class="btn-shift">SHIFT</button>
+        <button class="btn-alpha">ALPHA</button>
+        <button class="btn-sci" style="font-size: 9px;">REPLAY</button>
+        <button class="btn-sci">MODE</button>
+        <button class="btn-sci" style="background-color: #3a3a3a;">ON</button>
+
+        <button class="btn-sci" onclick="append('/')">𝖸/𝖸</button>
+        <button class="btn-sci" onclick="append('Math.sqrt(')">√</button>
+        <button class="btn-sci" onclick="append('**2')">x²</button> 
+        <button class="btn-sci" onclick="append('**')">xʸ</button>
+        <button class="btn-sci" onclick="append('Math.log10(')">log</button>
+
+        <button class="btn-sci" onclick="append('Math.log(')">ln</button>
+        <button class="btn-sci" onclick="append('(-')">(-)</button>
+        <button class="btn-sci" onclick="append('**(-1)')">x⁻¹</button>
+        <button class="btn-sci" onclick="append('Math.sin(')">sin</button>
+        <button class="btn-sci" onclick="append('Math.cos(')">cos</button>
+
+        <button class="btn-sci" onclick="append('Math.tan(')">tan</button>
+        <button class="btn-sci">STO</button>
+        <button class="btn-sci">ENG</button>
+        <button class="btn-sci" onclick="append('(')">()</button>
+        <button class="btn-sci" onclick="append(')')">()</button>
+
+        <button class="btn-num" onclick="append('7')">7</button>
+        <button class="btn-num" onclick="append('8')">8</button>
+        <button class="btn-num" onclick="append('9')">9</button>
+        <button class="btn-del" onclick="deleteLast()">DEL</button>
+        <button class="btn-ac" onclick="clearDisplay()">AC</button>
+
+        <button class="btn-num" onclick="append('4')">4</button>
+        <button class="btn-num" onclick="append('5')">5</button>
+        <button class="btn-num" onclick="append('6')">6</button>
+        <button class="btn-op-bottom" onclick="append('*')">×</button>
+        <button class="btn-op-bottom" onclick="append('/')">÷</button>
+
+        <button class="btn-num" onclick="append('1')">1</button>
+        <button class="btn-num" onclick="append('2')">2</button>
+        <button class="btn-num" onclick="append('3')">3</button>
+        <button class="btn-op-bottom" onclick="append('+')">+</button>
+        <button class="btn-op-bottom" onclick="append('-')">-</button>
+
+        <button class="btn-num" onclick="append('0')">0</button>
+        <button class="btn-num" onclick="append('.')">.</button>
+        <button class="btn-sci" id="ans-btn">Ans</button>
+        <button class="btn-equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('screen-input');
+    let lastResult = '0';
+
+    function append(value) {
+        if (display.value === '0' && value !== '.') {
+            display.value = value;
+        } else {
+            display.value += value;
+        }
+        // Added: Auto-scroll to the rightmost end of the input
+        display.scrollLeft = display.scrollWidth; 
+    }
+
+    function clearDisplay() {
+        display.value = '0';
+        // Added: Reset scroll position when cleared
+        display.scrollLeft = 0; 
+    }
+
+    function deleteLast() {
+        if (display.value.length > 1) {
+            const multiCharStrings = ['Math.log10(', 'Math.sqrt(', 'Math.sin(', 'Math.cos(', 'Math.tan('];
+            let deleted = false;
+            for (const str of multiCharStrings) {
+                if (display.value.endsWith(str)) {
+                    display.value = display.value.slice(0, -str.length);
+                    deleted = true;
+                    break;
+                }
+            }
+            if (!deleted) display.value = display.value.slice(0, -1);
+        } else {
+            display.value = '0';
+        }
+        // Added: Auto-scroll to the new end of the input after deletion
+        display.scrollLeft = display.scrollWidth; 
+    }
+
+    function calculate() {
+        try {
+            let expression = display.value;
+            expression = expression.replace(/×/g, '*').replace(/÷/g, '/');
+            const result = new Function('return ' + expression)();
+            const formattedResult = Number.isInteger(result) ? result.toString() : result.toFixed(6);
+            display.value = formattedResult;
+            lastResult = formattedResult;
+            // Added: Scroll to the start or end of the result
+            display.scrollLeft = display.scrollWidth; 
+        } catch (error) {
+            display.value = 'Syntax ERROR';
+            setTimeout(clearDisplay, 1500);
+        }
+    }
+    document.getElementById('ans-btn').onclick = () => append(lastResult);
+</script>
+</body>
+</html>

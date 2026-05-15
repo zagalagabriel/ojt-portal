@@ -1,0 +1,49 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(155deg, rgb(222, 222, 222), rgb(230, 230, 230), rgb(222, 222, 222));
+}
+
+.maincontainer {
+    display: flex;
+    height: 100vh;
+    width: calc(100% - 130px);
+    margin-left: 130px;
+    background: linear-gradient(155deg, rgb(222, 222, 222), rgb(230, 230, 230), rgb(222, 222, 222));
+    overflow: hidden;
+}
+
+.chart-box {
+    align-items: flex-start;
+    background: #ffffff; 
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border: 1px solid rgb(155, 155, 155);
+    display: flex;
+    flex-direction: row; 
+    height: 480px;
+    margin: 40px 100px;
+    max-width: 900px;
+    padding: 30px 15px;
+    width: 100%;
+}
+
+/* Container for buttons - Pulled tight against the chart */
+.chart-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-right: 0px;
+    margin-top: 50px; 
+    width: fit-content; 
+    z-index: 10; /* Ensures buttons stay on top of slanted text if they overlap */
+}
+
+/* The Chart Container */
+.canvas-holder {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    margin-left: -5px; /* Slight negative margin to pull the chart even closer */
+}

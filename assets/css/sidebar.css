@@ -1,0 +1,63 @@
+body:has(.sidenav.collapsed) .maincontainer,
+body:has(.sidenav.collapsed) .main {
+    margin-left: 47px !important;
+}
+
+.sidenav {
+    width: 160px;
+    position: fixed;
+    z-index: 1;
+    top: 56px;
+    left: 0;
+    background: #ffffff;
+    height: calc(100% - 56px);
+    overflow: hidden;
+    padding-top: 20px;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+    border-right: 1px solid #e0e0e0;
+    transition: width 0.25s ease;
+}
+
+.sidenav.collapsed {
+    width: 47px !important;
+}
+
+.sidenav.collapsed a span,
+.sidenav.collapsed .divider,
+.sidenav.collapsed a {
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.sidenav a {
+    padding: 10px 8px;
+    margin: 0 5px 0 5px; 
+    border-radius: 8px; 
+    text-decoration: none;
+    font-size: 14px; 
+    color: #6c6c6c;
+    display: block;
+    transition: 0.1s ease; 
+}
+
+.sidenav a i {
+    margin-right: 8px;
+    width: 20px;
+    text-align: center;
+}
+
+.sidenav a:hover {
+    background-color: rgba(95, 134, 206, 0.12);
+    color: rgb(61, 61, 61);
+}
+
+.sidenav a.active {
+    background-color: rgba(129, 161, 222, 0.12);
+    color: rgb(26, 71, 216);
+    font-weight: 30px;
+}
+
+.divider {
+    border-top: 1.7px solid black;
+    margin: 5px 10px;
+}

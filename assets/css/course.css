@@ -1,0 +1,23 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+.maincontainer {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    margin-left: 120px;
+    background: linear-gradient(155deg, rgb(222, 222, 222), rgb(230, 230, 230), rgb(222, 222, 222));
+    overflow: hidden;
+}
+
+.card {
+    display: flex;
+    height: 500px;
+    width: 300px;
+    top: 50px;
+    left: 300px;
+    overflow: auto;
+}

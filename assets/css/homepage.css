@@ -1,0 +1,210 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background-color: rgb(240, 240, 240);
+}
+
+.maincontainer {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-width: 1000px;
+    margin-left: 100px !important;
+    padding-top: 50px;
+    background-color: rgb(240, 240, 240);
+}
+
+.table-responsive {
+    max-height: 415px;
+    height: auto;
+    width: 1000px;
+    margin: 10px 0 60px 85px;
+    border: 1px solid rgb(184, 184, 184);
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.table {
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.table thead th {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table thead {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.table tbody {
+    display: block;
+    overflow-y: auto;
+    width: 100%;
+    max-height: 450px;
+}
+
+.table thead tr,
+.table tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.table .th {
+    font-weight: lighter;
+}
+
+.table th,
+.table td {
+    font-size: 0.8rem;
+}
+
+.table tbody::-webkit-scrollbar {
+    width: 10px;
+}
+
+.table tbody::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+
+.table tbody::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 10px;
+}
+
+.table tbody::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+.table tbody {
+    scrollbar-width: thin;
+    scrollbar-color: #bbb #f0f0f0;
+}
+
+.badge-act  { 
+    background: transparent; 
+    color: #15b72d; 
+    padding: 1px;
+}
+
+.badge-pen { 
+    background: transparent; 
+    color: rgb(124, 124, 124); 
+}
+
+input[type="text"], input[type="search"] {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus {
+    outline: none;
+    border: 1px solid #888;
+    box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.1);
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+#viewbutton {
+    color: rgb(45, 45, 247);
+}
+
+#viewbutton:hover {
+    color: rgb(29, 116, 255);
+}
+
+#viewbutton:active {
+    color: rgb(29, 116, 255);
+    border-color: transparent;
+}
+
+#edit {
+    color: rgb(28, 206, 1);
+}
+
+#edit:hover {
+    color: rgb(0, 228, 0);
+}   
+
+#edit:active {
+    color: rgb(0, 228, 0);
+    border-color: transparent;
+}  
+
+#delete {
+    color: rgb(210, 0, 0);
+}
+
+#delete:hover {
+    color: rgb(255, 0, 0);
+}  
+
+#delete:active {
+    color: rgb(255, 0, 0);
+    border-color: transparent;
+} 
+
+.page-header {
+    margin: 25px 0 10px 85px; /* ADDED */
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1a1d23;
+    margin: 0 0 4px;
+    letter-spacing: -0.5;
+}
+
+.page-subtitle {
+    font-size: 12.5px;
+    color: #8f959f;
+    margin: 0;
+}   
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px 85px;
+}
+
+.filter-bar select {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.filter-bar select:focus {
+    outline: none;
+    border: 1px solid #888;
+    box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .maincontainer {
+        padding-top: 80px;
+    }
+}

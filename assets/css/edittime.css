@@ -1,0 +1,115 @@
+    html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.maincontainer {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(180deg, rgb(200, 200, 200), rgb(231, 231, 231), rgb(200, 200, 200));
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 30px;
+}
+
+.card-container {
+    position: relative;
+    height: 460px;
+    width: 540px;
+    box-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 45px 80px;
+    margin-top: 20px;
+}
+
+.card-container h3 {
+    text-align: center;
+    margin-bottom: 5px;
+    color: #222;
+}
+
+.form-group {
+    margin-bottom: 5px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: black;
+    margin-bottom: 5px;
+}
+
+input[type="date"],
+input[type="time"] {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    border: 1px solid #555;
+    outline: none;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="date"]:focus,
+input[type="time"]:focus {
+    border: 1px solid #888;
+    box-shadow: 0 0 5px 2px rgba(79,79,79,0.3);
+}
+
+#bacon {
+    width: 100%;
+    padding: 10px;
+    color: white;
+    margin-top: 10px;
+    background-color: rgb(25, 70, 168);
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#bacon:hover {
+    background-color: rgb(18, 54, 132);
+}
+
+#bacon:active {
+    background-color: rgb(18, 54, 132);
+    border-color: transparent;
+}
+
+#return {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color:#555;
+}
+
+#return:active {
+    border: transparent;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color:#555;
+}
+
+select.form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    border: 1px solid #555;
+    outline: none;
+    background-color: #fff;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+select.form-control:focus {
+    border: 1px solid #888;
+    box-shadow: 0 0 5px 2px rgba(79,79,79,0.3);
+}

@@ -1,0 +1,167 @@
+.maincontainer {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+.login-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, rgb(210,210,210), rgb(240, 240, 240), rgb(210,210,210));
+    text-align: center;
+    padding: 50px;
+    border-right: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 4px 0 8px rgba(0,0,0,0.09);
+    position: relative;
+    z-index: 1;
+}
+
+.login-info h1 {
+    font-weight: bold;
+    font-size: 50px;
+    margin: -90px 0 20px;
+    color: rgb(30,30,30);
+    letter-spacing: -1px;
+}
+
+.login-info p {
+    font-size: 18px;
+    color: rgb(90,90,90);
+}
+
+.login-card {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgb(215, 215, 215);
+}
+
+.login-card form {
+    width: 350px;
+    background: #ffffff;
+    padding: 36px 32px;
+    border-radius: 11px;
+    box-shadow: 4px 4px 4px rgba(0,0,0,0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#pwd-checklist{
+    margin: auto 10px;
+}
+
+#pwd-checklist .text-danger,
+#pwd-checklist .text-success {
+    text-align: left;
+    margin-bottom: 0;
+}
+
+.login-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: rgb(30,30,30);
+    font-weight: 700;
+}
+
+.login-card .input-group {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.text-muted {
+    font-size: 0.8rem;
+    margin: auto 10px;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="password"]:focus {
+    border: 1px solid rgb(25,65,150);
+    box-shadow: 0 0 0 3px rgba(25,65,150,0.12);
+}
+
+.login-card button {
+    width: 240px;
+    padding: 10px;
+    border: none;
+    border-radius: 200px;
+    background-color: rgb(25, 65, 150);
+    border-color: rgb(25, 65, 150);
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    margin-top: 10px;
+    background-color: rgb(28, 70, 160) !important;
+    border-color: rgb(28, 70, 160) !important;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover {
+    background-color: rgb(28, 79, 188) !important;
+    border-color: rgb(28, 79, 188) !important;
+    transform: translateY(-1px);
+}
+
+#createbutton {
+    margin-top: 5px;
+    
+    /* color: rgb(255, 255, 255) !important; */
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 2px 10px;
+    border-radius: 200px;
+    border-width: 2px;
+    border-style: solid;
+    transition: all 0.2s;
+    padding: 2px 12px;
+}
+
+#createbutton:hover {
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+#back { border: none; color: rgb(255,255,255); }
+#back:hover { border: none; color: rgb(15, 65, 173); }
+#back:active { border: none; }
+
+.text-danger {
+    color: #dc2626;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+@media (max-width: 992px) {
+    .maincontainer { flex-direction: column; }
+    .login-info { flex: none; width: 100%; padding: 40px 20px; }
+    .login-info h1 { margin: 0 0 15px 0; font-size: 36px; }
+    .login-info p { font-size: 16px; }
+    .login-card { flex: none; width: 100%; padding: 40px 20px; }
+    .login-card form { width: 100%; max-width: 400px; }
+    .login-card button { width: 100%; }
+}
